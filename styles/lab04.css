@@ -1,0 +1,81 @@
+
+/*
+filename: lab04.css
+author: Tamim
+created: 09-04-2026
+last modified: 09-04-2026
+description: lab04.html
+*/
+
+* {
+    font-family: calibri, sans-serif;
+    color: #2F4F4F;
+}
+
+h1 {
+    color: purple;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+h2 {
+    color: rgb(0,128,128);
+    font-weight: bold;
+    font-size: 1.5em;
+}
+/* Group selector - headings font */
+h1, h2, h3 {
+    font-family: arial, sans-serif;
+}
+
+/* Group selector - aside and footer italic */
+aside, footer {
+    font-style: italic;
+}
+
+/* Table border */
+table, th, td {
+    border: 1px solid black;
+}
+/* ID selector - center the Images heading */
+#images {
+    text-align: center;
+}
+
+/* ID selector - h3 Headings in red */
+#headings-title {
+    color: red;
+}
+
+/* Class selector - special characters darkorange and bold */
+.special {
+    color: darkorange;
+    font-weight: bold;
+}
+
+/* Class selector - right align month headings */
+.month {
+    text-align: right;
+}
+/* Contextual selector - unordered lists nested inside ordered lists */
+ol ul {
+    list-style-type: square;
+}
+
+/* Contextual selector - remove underline on nav links, add padding and border */
+nav a {
+    text-decoration: none;
+    padding: 0.2em 0.6em;
+    border: 4px solid #ccc;
+}
+
+/* Pseudo class - hide aside on hover */
+aside:hover {
+    display: none;
+}
+
+/* Pseudo class - nav links hover effect */
+nav a:hover {
+    background-color: lightblue;
+    border-color: darkblue;
+}
