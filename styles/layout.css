@@ -1,11 +1,10 @@
-/* ================================================================
-   Fix the aside hover effect - override lab04.css
-   ================================================================ */
+/* Fix the aside hover effect - override lab04.css */
 
 /* lab04.css made the aside disappear on hover (display:none).
    We fix it here WITHOUT changing lab04.css. Because this file
    loads after lab04.css in the HTML head, this rule overrides it
    and keeps the aside always visible at its default display value. */
+
 aside:hover {
     display: block;
 }
@@ -14,37 +13,24 @@ aside:hover {
    element by default so each would stack on its own line.
    display:inline-block puts them all on ONE horizontal line
    like a proper menu bar, while still allowing margin/padding. */
+
 .menu {
     display: inline-block;
 }
 
 
-/* ================================================================
-   The CSS Box Model: aside, header, footer
-   ================================================================
+/* The CSS Box Model: aside, header, footer
+   
    Every element is a box with 4 layers (inside to outside):
        Content -> Padding -> Border -> Margin
    Content  = the text or image inside the element
    Padding  = gap between the content and the border
    Border   = the visible line around the element
    Margin   = space OUTSIDE the border, away from neighbours
-   ================================================================ */
+   */
 
-/* ----------------------------------------------------------------
-   aside
+/* aside
    The floating info box that appears to the right of the text.
-
-   border: 4px inset purple
-     4px = thickness | inset = sunken/pressed look | purple = colour
-
-   border-radius: 14px
-     Rounds all four corners - a CSS3 feature (not in CSS2).
-
-   margin: 1em
-     Space OUTSIDE the border (1em = one font-size unit).
-
-   padding: 1em
-     Space INSIDE the border, keeping text off the edges.
 
    background: url(images/fade.jpg) repeat-x top left
      url(images/fade.jpg) = path RELATIVE to this CSS file.
@@ -54,8 +40,8 @@ aside:hover {
      repeat-x = tile image horizontally only, not vertically
      top left  = start the image tile from the top-left corner
 
-   width, float and box-shadow below are sizing/positioning additions.
-   ---------------------------------------------------------------- */
+   width, float and box-shadow below are sizing/positioning additions.*/
+
 aside {
     border:        4px inset purple;
     border-radius: 14px;
@@ -77,13 +63,13 @@ aside {
     box-shadow: 10px 10px 5px #aaaaaa;
 }
 
-/* ----------------------------------------------------------------
-   header
+/* header
    border: 1px solid darkgray  - thin solid border on all sides
    margin/padding: 0.5em       - half a font-size of space
    background-color: lightgray - light grey background fill
    text-align: center          - centres the h1 heading inside
-   ---------------------------------------------------------------- */
+    */
+
 header {
     border:           1px solid darkgray;
     margin:           0.5em;
@@ -92,24 +78,23 @@ header {
     text-align:       center;
 }
 
-/* ----------------------------------------------------------------
-   footer
+/* footer
    border-top adds a border on the TOP edge ONLY (not all sides).
    4px double darkgray = thick double-line style, dark grey colour.
 
    clear:both forces the footer to sit BELOW every floated element.
    Without it the footer floats up alongside the content sections
    and completely breaks the page layout.
-   ---------------------------------------------------------------- */
+    */
+
 footer {
     border-top: 4px double darkgray;
     clear:      both;
 }
 
 
-/* ================================================================
-   Sizing and Positioning with float
-   ================================================================
+/* Sizing and Positioning with float
+   
    Two-column layout for the lower page sections:
      Left column:  #lists (top row)      #hyperlinks (bottom row)
      Right column: #tables (top row)     #images (bottom row)
@@ -117,10 +102,11 @@ footer {
    float = moves an element left or right, out of normal flow.
            Other content flows in to fill the space around it.
    clear = stops an element from floating up beside a float above.
-   ================================================================ */
+    */
 
 /* Float #lists to the LEFT (top-left of the layout).
-   The #tables section will float up and sit to its right.      */
+   The #tables section will float up and sit to its right. */
+
 #lists {
     float: left;
 }
@@ -128,12 +114,14 @@ footer {
 /* Centre the HTML table within its floated column.
    margin:auto shares leftover horizontal space equally on both
    sides of a block element, which centres it inside the column. */
+
 table {
     margin: auto;
 }
 
 /* Float #tables to the RIGHT (top-right of layout).
-   It sits next to #lists, forming the top row of two columns.  */
+   It sits next to #lists, forming the top row of two columns.*/
+
 #tables {
     float:  right;
     margin: auto;
@@ -142,7 +130,8 @@ table {
 /* Place #hyperlinks at the bottom-left position.
    clear:left stops it floating up into the same row as #lists.
    float:left anchors it to the left for row two, which lets
-   #images float to its right underneath the #tables column.    */
+   #images float to its right underneath the #tables column.*/
+
 #hyperlinks {
     clear: left;
     float: left;
@@ -151,13 +140,15 @@ table {
 /* Float #images to the RIGHT (bottom-right position).
    This completes the two-column layout:
    Row 1:  [    #lists    ] [    #tables    ]
-   Row 2:  [ #hyperlinks  ] [    #images    ]                    */
+   Row 2:  [ #hyperlinks  ] [    #images    ] */
+
 #images {
     float: right;
 }
 
 /* Light grey border around the figure element.
-   figure wraps the cat thumbnail image and its caption.        */
+   figure wraps the cat thumbnail image and its caption. */
+
 figure {
     border: 2px solid #ccc;
 }
@@ -172,6 +163,7 @@ figure {
 
    Note: width applies to the CONTENT BOX only. These sections
    have no padding or border so rendered width equals 50% exactly. */
+
 #lists, #images, #tables, #hyperlinks {
     width:      50%;
     text-align: center;
@@ -181,7 +173,8 @@ figure {
    text-align:center is INHERITED by all child elements, which
    makes list items look messy when centred.
    Targeting ol, ul, dl overrides that inheritance and restores
-   normal left-aligned text for all list content.               */
+   normal left-aligned text for all list content. */
+
 ol, ul, dl {
     text-align: left;
 }
@@ -190,21 +183,21 @@ ol, ul, dl {
    When the viewport is very narrow the floated columns overlap.
    min-width:30em stops the article shrinking below about 480px.
    (1em equals the current font size, so 30em = ~480px default.) */
+
 article {
     min-width: 30em;
 }
 
 
-/* ================================================================
-   Pseudo-Class Selectors for the Footer Paragraphs
-   ================================================================
+/* Pseudo-Class Selectors for the Footer Paragraphs
+   
    Pseudo-classes select elements by their position in the tree.
    No changes to the HTML are needed - CSS handles everything.
 
    :first-child  - selects the element when it is the FIRST child
    :nth-child(n) - selects the element when it is the Nth child
    :last-child   - selects the element when it is the LAST child
-   ================================================================ */
+   */
 
 /* Lay all three footer paragraphs out side by side.
    By default p is a block element and each stacks vertically.
@@ -215,18 +208,18 @@ footer p {
     width:   33%;
 }
 
-/* FIRST footer paragraph: pin it to the left edge.             */
+/* FIRST footer paragraph: pin it to the left edge. */
 footer p:first-child {
     float: left;
 }
 
 /* SECOND footer paragraph: centre its text.
-   This creates the middle column of the three-part footer.     */
+   This creates the middle column of the three-part footer. */
 footer p:nth-child(2) {
     text-align: center;
 }
 
-/* LAST footer paragraph: pin to right, right-align text.       */
+/* LAST footer paragraph: pin to right, right-align text. */
 footer p:last-child {
     float:      right;
     text-align: right;
